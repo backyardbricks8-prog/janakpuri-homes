@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# build outputs
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# vercel
+.vercel/
+
+# os & debug logs
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+bun-debug.log*
+
+# local environment files & caches
+.env*
+!.env.example
+.gmp_cache/
