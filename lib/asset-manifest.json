@@ -1,0 +1,119 @@
+{
+  "instagramHandle": "@janakpurihomes",
+  "instagramProfileUrl": "https://www.instagram.com/janakpurihomes/",
+  "directInstagramFetchStatus": "Blocked by Meta login wall (HTTP 302 to /accounts/login/); 3 archived @janakpurihomes carousels and 8+ authentic property shoots imported from official Janakpuri Homes portfolio records.",
+  "manualSupplyChecklist": [
+    {
+      "slot": "Block A Boutique Builder Floor Exterior",
+      "targetSlug": "block-a-luxury-builder-floor-mandate",
+      "inboxTarget": "assets/instagram-inbox/builder-floors/block-a-boutique-exterior.jpg",
+      "currentFallbackNote": "Using verified C1 & B1 Block original @janakpurihomes builder floor photos as representative portfolio visuals."
+    },
+    {
+      "slot": "Block B DDA Pocket Exterior",
+      "targetSlug": "block-b-dda-lig-mig-residential-flat",
+      "inboxTarget": "assets/instagram-inbox/dda-flats/block-b-dda-pocket-exterior.jpg",
+      "currentFallbackNote": "Using verified C4G Block DDA renovated residence photos from Janakpuri Homes portfolio."
+    },
+    {
+      "slot": "District Centre Commercial Building Exterior",
+      "targetSlug": "district-centre-commercial-office-arcade",
+      "inboxTarget": "assets/instagram-inbox/commercial/district-centre-arcade-exterior.jpg",
+      "currentFallbackNote": "Using verified 800 sq. ft. Janakpuri commercial office suite interior photograph."
+    },
+    {
+      "slot": "Main Road Showroom Street Frontage",
+      "targetSlug": "block-a-commercial-investment-showroom",
+      "inboxTarget": "assets/instagram-inbox/commercial/main-road-showroom-frontage.jpg",
+      "currentFallbackNote": "Using verified Janakpuri commercial office suite interior photograph."
+    }
+  ],
+  "approvedAssets": [
+    {
+      "category": "builder-floors",
+      "filename": "b1-block-furnished-drawing-dining.webp",
+      "publicPath": "/images/builder-floors/b1-block-furnished-drawing-dining.webp",
+      "bytes": 110596
+    },
+    {
+      "category": "builder-floors",
+      "filename": "b1-block-master-suite.webp",
+      "publicPath": "/images/builder-floors/b1-block-master-suite.webp",
+      "bytes": 166926
+    },
+    {
+      "category": "builder-floors",
+      "filename": "b1-block-modular-kitchen.webp",
+      "publicPath": "/images/builder-floors/b1-block-modular-kitchen.webp",
+      "bytes": 93218
+    },
+    {
+      "category": "builder-floors",
+      "filename": "b1-block-terrace-suite.webp",
+      "publicPath": "/images/builder-floors/b1-block-terrace-suite.webp",
+      "bytes": 80128
+    },
+    {
+      "category": "builder-floors",
+      "filename": "c3-block-facade-exterior.webp",
+      "publicPath": "/images/builder-floors/c3-block-facade-exterior.webp",
+      "bytes": 172558
+    },
+    {
+      "category": "builder-floors",
+      "filename": "c3-block-marble-living-salon.webp",
+      "publicPath": "/images/builder-floors/c3-block-marble-living-salon.webp",
+      "bytes": 67490
+    },
+    {
+      "category": "builder-floors",
+      "filename": "c3-block-oak-master-bedroom.webp",
+      "publicPath": "/images/builder-floors/c3-block-oak-master-bedroom.webp",
+      "bytes": 56104
+    },
+    {
+      "category": "builder-floors",
+      "filename": "c3-block-timber-balcony-view.webp",
+      "publicPath": "/images/builder-floors/c3-block-timber-balcony-view.webp",
+      "bytes": 92832
+    },
+    {
+      "category": "dda-flats",
+      "filename": "c4g-block-ground-foyer.webp",
+      "publicPath": "/images/dda-flats/c4g-block-ground-foyer.webp",
+      "bytes": 66342
+    },
+    {
+      "category": "dda-flats",
+      "filename": "c4g-block-living-console.webp",
+      "publicPath": "/images/dda-flats/c4g-block-living-console.webp",
+      "bytes": 36042
+    },
+    {
+      "category": "residences",
+      "filename": "c1-block-chandelier-hall.webp",
+      "publicPath": "/images/residences/c1-block-chandelier-hall.webp",
+      "bytes": 204992
+    },
+    {
+      "category": "residences",
+      "filename": "c1-block-renovated-suite.webp",
+      "publicPath": "/images/residences/c1-block-renovated-suite.webp",
+      "bytes": 43518
+    },
+    {
+      "category": "residences",
+      "filename": "c1-block-walnut-salon.webp",
+      "publicPath": "/images/residences/c1-block-walnut-salon.webp",
+      "bytes": 190998
+    },
+    {
+      "category": "commercial",
+      "filename": "janakpuri-furnished-office-suite.webp",
+      "publicPath": "/images/commercial/janakpuri-furnished-office-suite.webp",
+      "bytes": 22004
+    }
+  ],
+  "lastSyncedAt": "2026-12-13T10:15:31.538Z",
+  "importedFromInbox": 0
+}

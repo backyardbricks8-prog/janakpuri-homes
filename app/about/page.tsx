@@ -38,6 +38,29 @@ const TRUST_PRINCIPLES = [
   },
 ];
 
+const LOCAL_POCKETS = [
+  {
+    title: 'Blocks A, B & C Residential Avenues',
+    detail:
+      'Guidance on independent residential plots, 2 to 4 BHK boutique builder floors, stilt-parking norms, park-facing orientations, and quiet residential lanes.',
+  },
+  {
+    title: 'DDA Pockets & Community Flats',
+    detail:
+      'In-depth familiarity with DDA MIG, LIG, and SFS pockets—supporting freehold conversion checks, renovation assessments, and family rental placements.',
+  },
+  {
+    title: 'District Centre & Commercial Spines',
+    detail:
+      'Advisory for offices, medical clinics, and retail storefronts along Janakpuri West Metro, Najafgarh Road, and neighborhood market centres.',
+  },
+  {
+    title: 'Connectivity & Civic Anchors',
+    detail:
+      'Proximity mapping to Blue and Magenta Metro lines, schools, multi-specialty hospitals, Dilli Haat Janakpuri, and West Delhi arterial roads.',
+  },
+];
+
 export default function AboutPage() {
   const whatsappHref = buildWhatsAppUrl(
     'Hello Janakpuri Homes, I would like to connect with your advisory team regarding property in Janakpuri.'
@@ -45,24 +68,24 @@ export default function AboutPage() {
 
   return (
     <div className="bg-[#F5F2EC] text-[#111111] pt-32 pb-24">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-20">
-        {/* Header & Brand Story */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-24">
+        {/* Asymmetric Essay Header & Portrait Plate */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7 space-y-8 pt-2">
             <div className="space-y-5">
               <p className="text-xs tracking-[0.2em] uppercase text-[#A6885E]">
                 About Janakpuri Homes
               </p>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#111111] text-balance">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] text-[#111111] text-balance">
                 Trusted property counsel rooted in Janakpuri.
               </h1>
-              <p className="text-base text-[#111111]/80 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#111111]/80 leading-relaxed max-w-2xl">
                 Janakpuri Homes is an independent real estate and property consultancy based at
                 C5-B/13A, Street Number 3a, Janakpuri, New Delhi. We serve families, investors,
                 landlords, and commercial enterprises navigating West Delhi’s most established
                 residential and commercial enclave.
               </p>
-              <p className="text-base text-[#111111]/75 leading-relaxed">
+              <p className="text-base text-[#111111]/75 leading-relaxed max-w-2xl">
                 Whether evaluating a newly constructed boutique builder floor, verifying a freehold
                 DDA flat, or structuring a commercial lease near District Centre, our focus remains
                 unchanged: calm, accurate advice and transparent execution.
@@ -89,88 +112,77 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative min-h-[360px] lg:min-h-full overflow-hidden border border-[#111111]/10">
-            <SafeImage
-              src={PROPERTY_IMAGES.builderFloor}
-              alt="Illustrative contemporary residential architecture in Janakpuri, New Delhi"
-              sizes="(max-width: 1024px) 100vw, 48vw"
-              priority
-              className="object-cover"
-            />
+          <div className="lg:col-span-5 space-y-3">
+            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#E7E1D6]">
+              <SafeImage
+                src={PROPERTY_IMAGES.b1MasterSuite}
+                alt="Furnished Block B1 Janakpuri master suite with upholstered headboard and full-height daylight balcony glazing"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                priority
+                className="object-cover"
+              />
+            </div>
+            <p className="text-xs text-[#111111]/55 flex items-center justify-between border-t border-[#111111]/12 pt-3">
+              <span>Block B1 Builder Floor · @janakpurihomes</span>
+              <span>Janakpuri, New Delhi 110058</span>
+            </p>
           </div>
         </section>
 
-        {/* Local Market Expertise */}
-        <section className="bg-[#FFFFFF] border border-[#111111]/10 p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Local Market Expertise Hairline Directory */}
+        <section className="bg-[#FFFFFF] p-8 lg:p-14 border-t border-b border-[#111111]/12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-xs tracking-[0.2em] uppercase text-[#A6885E]">
               Local Market Expertise
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl leading-[1.15] text-[#111111] text-balance">
+            <h2 className="font-serif text-3xl sm:text-4xl leading-[1.12] text-[#111111] text-balance">
               Every Janakpuri block carries its own character and value rhythm.
             </h2>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm text-[#111111]/75 leading-relaxed">
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl text-[#111111]">
-                Blocks A, B & C Residential Avenues
-              </h3>
-              <p>
-                Guidance on independent residential plots, 2 to 4 BHK boutique builder floors,
-                stilt-parking norms, park-facing orientations, and quiet residential lanes.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl text-[#111111]">DDA Pockets & Community Flats</h3>
-              <p>
-                In-depth familiarity with DDA MIG, LIG, and SFS pockets—supporting freehold
-                conversion checks, renovation assessments, and family rental placements.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl text-[#111111]">
-                District Centre & Commercial Spines
-              </h3>
-              <p>
-                Advisory for offices, medical clinics, and retail storefronts along Janakpuri West
-                Metro, Najafgarh Road, and neighborhood market centres.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl text-[#111111]">
-                Connectivity & Civic Anchors
-              </h3>
-              <p>
-                Proximity mapping to Blue and Magenta Metro lines, schools, multi-specialty
-                hospitals, Dilli Haat Janakpuri, and West Delhi arterial roads.
-              </p>
-            </div>
+          <div className="lg:col-span-7 divide-y divide-[#111111]/10 border-t border-b border-[#111111]/10">
+            {LOCAL_POCKETS.map((pocket) => (
+              <div
+                key={pocket.title}
+                className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+              >
+                <h3 className="sm:col-span-5 font-serif text-xl text-[#111111]">
+                  {pocket.title}
+                </h3>
+                <p className="sm:col-span-7 text-sm text-[#111111]/75 leading-relaxed">
+                  {pocket.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Trust & Transparency Pillars */}
-        <section className="space-y-10">
-          <div className="space-y-3 max-w-2xl">
+        {/* Trust & Transparency Hairline Ledger */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 space-y-3">
             <p className="text-xs tracking-[0.2em] uppercase text-[#A6885E]">
               Trust & Transparency
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#111111]">
+            <h2 className="font-serif text-3xl sm:text-4xl leading-[1.15] text-[#111111] text-balance">
               How we represent every residential and commercial mandate.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="lg:col-span-8 divide-y divide-[#111111]/12 border-t border-b border-[#111111]/12">
             {TRUST_PRINCIPLES.map((item) => (
               <article
                 key={item.index}
-                className="bg-[#FFFFFF] border border-[#111111]/10 p-8 space-y-3"
+                className="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
               >
-                <span className="block font-serif text-2xl text-[#A6885E] tabular-nums">
-                  {item.index}.
+                <span className="sm:col-span-1 font-serif text-2xl text-[#A6885E] tabular-nums">
+                  {item.index}
                 </span>
-                <h3 className="font-serif text-2xl text-[#111111]">{item.title}</h3>
-                <p className="text-sm text-[#111111]/75 leading-relaxed">{item.description}</p>
+                <h3 className="sm:col-span-4 font-serif text-2xl text-[#111111]">
+                  {item.title}
+                </h3>
+                <p className="sm:col-span-7 text-sm sm:text-base text-[#111111]/75 leading-relaxed">
+                  {item.description}
+                </p>
               </article>
             ))}
           </div>

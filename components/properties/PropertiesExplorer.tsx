@@ -88,10 +88,13 @@ function PropertiesExplorerInner({
   const hasActiveFilters =
     transaction !== 'all' || category !== 'all' || block !== 'all' || query.trim() !== '';
 
+  const lead = filtered[0];
+  const rest = filtered.slice(1);
+
   return (
-    <div className="space-y-10">
-      {/* Filter & Search Bar */}
-      <div className="bg-[#FFFFFF] border border-[#111111]/10 p-6 lg:p-8 space-y-6">
+    <div className="space-y-12">
+      {/* Editorial Filter & Search Bar */}
+      <div className="bg-[#FFFFFF] border-t border-b border-[#111111]/12 p-6 lg:p-8 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           {/* Search Input */}
           <div className="md:col-span-5 space-y-1.5">
@@ -197,9 +200,9 @@ function PropertiesExplorerInner({
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#111111]/10">
-          <div className="flex flex-wrap items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-[#A6885E] mr-1" />
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#111111]/10">
+          <div className="flex flex-wrap items-center gap-5">
+            <SlidersHorizontal className="w-4 h-4 text-[#A6885E]" />
             {(
               [
                 { id: 'all', label: 'All Types' },
@@ -208,20 +211,26 @@ function PropertiesExplorerInner({
                 { id: 'residential-apartment', label: 'Residential' },
                 { id: 'commercial', label: 'Commercial' },
               ] as const
-            ).map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategory(cat.id)}
-                className={`px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
-                  category === cat.id
-                    ? 'bg-[#111111] text-[#FFFFFF]'
-                    : 'bg-[#F5F2EC] text-[#111111]/75 hover:text-[#111111]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+            ).map((cat) => {
+              const active = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCategory(cat.id)}
+                  className={`relative pb-1 text-xs tracking-[0.08em] uppercase font-medium transition-colors whitespace-nowrap ${
+                    active
+                      ? 'text-[#111111]'
+                      : 'text-[#111111]/55 hover:text-[#111111]'
+                  }`}
+                >
+                  {cat.label}
+                  {active && (
+                    <span className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#111111]" />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-4 text-xs text-[#111111]/65 tabular-nums">
@@ -242,21 +251,20 @@ function PropertiesExplorerInner({
       </div>
 
       {/* Honest Visual Disclosure */}
-      <div className="bg-[#111111] text-[#F5F2EC] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-        <p className="text-[#F5F2EC]/85">
-          Architectural imagery below illustrates residential and commercial property formats
-          available through our advisory. Live unit availability and pricing are verified directly
-          upon consultation.
+      <div className="border-b border-[#111111]/12 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <p className="text-[#111111]/70">
+          Architectural photographs below illustrate property formats available through our advisory.
+          Live unit availability and exact floorplates are confirmed directly upon consultation.
         </p>
         <Link
           href="/contact?intent=enquiry"
-          className="text-[#C6A77B] hover:underline whitespace-nowrap shrink-0 font-medium"
+          className="text-[#111111] hover:text-[#A6885E] underline underline-offset-4 whitespace-nowrap shrink-0 font-medium"
         >
           Request Live Inventory →
         </Link>
       </div>
 
-      {/* Results Grid */}
+      {/* Asymmetric Results Showcase */}
       {filtered.length === 0 ? (
         <div className="bg-[#FFFFFF] border border-[#111111]/10 p-12 text-center space-y-4">
           <h3 className="font-serif text-2xl text-[#111111]">
@@ -275,48 +283,110 @@ function PropertiesExplorerInner({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filtered.map((property) => (
+        <div className="space-y-16">
+          {/* Asymmetric Lead Result */}
+          {lead && (
             <Link
-              key={property.slug}
-              href={`/properties/${property.slug}`}
-              className="group block bg-[#FFFFFF] border border-[#111111]/10 hover:border-[#C6A77B] transition-colors"
+              href={`/properties/${lead.slug}`}
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-14 border-b border-[#111111]/12"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden bg-[#E7E1D6]">
                 <SafeImage
-                  src={property.images[0]}
-                  alt={`${property.title} — ${property.visualNotice}`}
-                  sizes="(max-width: 768px) 100vw, 48vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  src={lead.images[0]}
+                  alt={`${lead.title} — ${lead.visualNotice}`}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </div>
 
-              <div className="p-7 lg:p-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#111111]/60">
-                  <span>{property.transaction === 'sale' ? 'For Sale' : 'For Rent'}</span>
+              <div className="lg:col-span-5 space-y-5">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#A6885E] tracking-[0.08em] uppercase">
+                  <span>{lead.transaction === 'sale' ? 'For Sale' : 'For Rent'}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{property.categoryLabel}</span>
+                  <span>{lead.categoryLabel}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{property.block}, Janakpuri</span>
+                  <span>{lead.block}</span>
                 </div>
 
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <h2 className="font-serif text-2xl sm:text-3xl text-[#111111] group-hover:text-[#A6885E] transition-colors">
-                      {property.title}
-                    </h2>
-                    <p className="text-sm text-[#111111]/70">{property.subtitle}</p>
+                <div className="space-y-2.5">
+                  <h2 className="font-serif text-3xl sm:text-4xl leading-[1.12] text-[#111111] group-hover:text-[#A6885E] transition-colors">
+                    {lead.title}
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#111111]/75 leading-relaxed">
+                    {lead.subtitle}
+                  </p>
+                </div>
+
+                <dl className="divide-y divide-[#111111]/10 border-t border-b border-[#111111]/10 text-xs">
+                  <div className="py-3 flex items-center justify-between gap-4">
+                    <dt className="text-[#111111]/55 uppercase tracking-[0.1em]">Layout</dt>
+                    <dd className="text-[#111111] font-medium">
+                      {lead.bedrooms} · {lead.bathrooms}
+                    </dd>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-[#111111]/45 group-hover:text-[#A6885E] shrink-0 mt-1 transition-colors" />
-                </div>
+                  <div className="py-3 flex items-center justify-between gap-4">
+                    <dt className="text-[#111111]/55 uppercase tracking-[0.1em]">Guidance</dt>
+                    <dd className="text-[#111111] font-medium">{lead.priceDisplay}</dd>
+                  </div>
+                </dl>
 
-                <div className="pt-4 border-t border-[#111111]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#111111]/75">
-                  <span>{property.bedrooms} · {property.bathrooms}</span>
-                  <span className="font-medium text-[#111111]">{property.priceDisplay}</span>
-                </div>
+                <span className="inline-flex items-center gap-2 text-xs tracking-[0.12em] uppercase font-medium text-[#111111] group-hover:text-[#A6885E] transition-colors">
+                  Inspect Property Dossier
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
               </div>
             </Link>
-          ))}
+          )}
+
+          {/* Unboxed Remaining Editorial Collection */}
+          {rest.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+              {rest.map((property) => (
+                <Link
+                  key={property.slug}
+                  href={`/properties/${property.slug}`}
+                  className="group block space-y-5"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E7E1D6]">
+                    <SafeImage
+                      src={property.images[0]}
+                      alt={`${property.title} — ${property.visualNotice}`}
+                      sizes="(max-width: 768px) 100vw, 46vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#111111]/60">
+                      <span>{property.transaction === 'sale' ? 'For Sale' : 'For Rent'}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{property.categoryLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{property.block}, Janakpuri</span>
+                    </div>
+
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1.5">
+                        <h2 className="font-serif text-2xl sm:text-3xl text-[#111111] group-hover:text-[#A6885E] transition-colors">
+                          {property.title}
+                        </h2>
+                        <p className="text-sm text-[#111111]/70">{property.subtitle}</p>
+                      </div>
+                      <ArrowUpRight className="w-5 h-5 text-[#111111]/45 group-hover:text-[#A6885E] shrink-0 mt-1 transition-colors" />
+                    </div>
+
+                    <div className="pt-3 border-t border-[#111111]/12 flex flex-wrap items-center justify-between gap-2 text-xs text-[#111111]/75">
+                      <span>
+                        {property.bedrooms} · {property.bathrooms}
+                      </span>
+                      <span className="font-medium text-[#111111]">{property.priceDisplay}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -68,7 +68,7 @@ export default async function PropertyDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-10">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-12">
         <Link
           href="/properties"
           className="inline-flex items-center gap-2 text-xs tracking-[0.12em] uppercase text-[#111111]/70 hover:text-[#111111] transition-colors"
@@ -113,40 +113,34 @@ export default async function PropertyDetailPage({
 
         {/* Specs + Description + Enquiry Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-4">
-          <div className="lg:col-span-8 space-y-12">
-            {/* Key Specification Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 bg-[#FFFFFF] border border-[#111111]/10 p-6 lg:p-8">
+          <div className="lg:col-span-8 space-y-14">
+            {/* Key Specification Architectural Strip */}
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-t border-b border-[#111111]/12">
               <div className="space-y-1">
-                <span className="block text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
+                <dt className="text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
                   Property Type
-                </span>
-                <span className="block font-serif text-xl text-[#111111]">
-                  {property.categoryLabel}
-                </span>
+                </dt>
+                <dd className="font-serif text-xl text-[#111111]">{property.categoryLabel}</dd>
               </div>
               <div className="space-y-1">
-                <span className="block text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
+                <dt className="text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
                   Bedrooms / Layout
-                </span>
-                <span className="block font-serif text-xl text-[#111111]">
-                  {property.bedrooms}
-                </span>
+                </dt>
+                <dd className="font-serif text-xl text-[#111111]">{property.bedrooms}</dd>
               </div>
               <div className="space-y-1">
-                <span className="block text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
+                <dt className="text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
                   Bathrooms
-                </span>
-                <span className="block font-serif text-xl text-[#111111]">
-                  {property.bathrooms}
-                </span>
+                </dt>
+                <dd className="font-serif text-xl text-[#111111]">{property.bathrooms}</dd>
               </div>
               <div className="space-y-1">
-                <span className="block text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
+                <dt className="text-[11px] tracking-[0.14em] uppercase text-[#A6885E]">
                   Location
-                </span>
-                <span className="block font-serif text-xl text-[#111111]">{property.block}</span>
+                </dt>
+                <dd className="font-serif text-xl text-[#111111]">{property.block}</dd>
               </div>
-            </div>
+            </dl>
 
             {/* Area & Overview */}
             <section className="space-y-4">
@@ -154,43 +148,47 @@ export default async function PropertyDetailPage({
               <p className="text-sm text-[#A6885E] font-medium">
                 Area & Spatial Spec: {property.areaSpec}
               </p>
-              <p className="text-base text-[#111111]/80 leading-relaxed">
+              <p className="text-base text-[#111111]/80 leading-relaxed max-w-2xl">
                 {property.description}
               </p>
             </section>
 
-            {/* Advisory Highlights */}
-            <section className="space-y-5 pt-6 border-t border-[#111111]/10">
+            {/* Advisory Highlights Hairline List */}
+            <section className="space-y-5 pt-8 border-t border-[#111111]/12">
               <h2 className="font-serif text-3xl text-[#111111]">Key Consultancy Highlights</h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <ul className="divide-y divide-[#111111]/10 border-t border-b border-[#111111]/10">
                 {property.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 bg-[#FFFFFF] border border-[#111111]/10 p-5 text-sm text-[#111111]/80 leading-relaxed"
+                    className="py-4 flex items-start gap-3.5 text-sm sm:text-base text-[#111111]/80 leading-relaxed"
                   >
-                    <Check className="w-4 h-4 text-[#A6885E] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#A6885E] shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            {/* Nearby Landmarks */}
-            <section className="space-y-5 pt-6 border-t border-[#111111]/10">
+            {/* Nearby Landmarks Ledger */}
+            <section className="space-y-5 pt-8 border-t border-[#111111]/12">
               <h2 className="font-serif text-3xl text-[#111111]">
                 Nearby Janakpuri Landmarks
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="divide-y divide-[#111111]/10 border-t border-b border-[#111111]/10">
                 {property.nearbyLandmarks.map((lm) => (
                   <div
                     key={lm.name}
-                    className="flex items-start gap-3 bg-[#FFFFFF] border border-[#111111]/10 p-5"
+                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
-                    <MapPin className="w-4 h-4 text-[#A6885E] shrink-0 mt-1" />
-                    <div>
-                      <p className="text-sm font-medium text-[#111111]">{lm.name}</p>
-                      <p className="text-xs text-[#111111]/65 mt-0.5">{lm.context}</p>
+                    <div className="flex items-center gap-3">
+                      <MapPin className="w-4 h-4 text-[#A6885E] shrink-0" />
+                      <span className="text-sm sm:text-base font-medium text-[#111111]">
+                        {lm.name}
+                      </span>
                     </div>
+                    <span className="text-xs sm:text-sm text-[#111111]/60 pl-7 sm:pl-0">
+                      {lm.context}
+                    </span>
                   </div>
                 ))}
               </div>

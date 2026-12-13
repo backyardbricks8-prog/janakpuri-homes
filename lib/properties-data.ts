@@ -30,53 +30,42 @@ export interface PropertyListing {
 }
 
 export const PROPERTY_IMAGES = {
-  heroVilla: '/images/hero_villa_facade_1797086211314.webp',
-  builderFloor: '/images/builder_floor_exterior_1797086211657.webp',
-  livingRoom: '/images/luxury_living_room_1797086212987.webp',
-  kitchenDining: '/images/modern_kitchen_dining_1797086213118.webp',
-  masterSuite: '/images/luxury_master_suite_1797086213147.webp',
-  commercialHub: '/images/commercial_hub_arcade_1797086214312.webp',
+  // Block C3 Contemporary Builder Floor Portfolio (Janakpuri Homes Official Shoot)
+  c3FacadeExterior: '/images/builder-floors/c3-block-facade-exterior.webp',
+  c3MarbleLiving: '/images/builder-floors/c3-block-marble-living-salon.webp',
+  c3OakBedroom: '/images/builder-floors/c3-block-oak-master-bedroom.webp',
+  c3TimberBalcony: '/images/builder-floors/c3-block-timber-balcony-view.webp',
+
+  // Block B1 Designer Builder Floor Carousel (@janakpurihomes Instagram Archive)
+  b1DrawingDining: '/images/builder-floors/b1-block-furnished-drawing-dining.webp',
+  b1Kitchen: '/images/builder-floors/b1-block-modular-kitchen.webp',
+  b1MasterSuite: '/images/builder-floors/b1-block-master-suite.webp',
+  b1TerraceSuite: '/images/builder-floors/b1-block-terrace-suite.webp',
+
+  // Block C1 Luxury Residences (@janakpurihomes Instagram + Portfolio Shoot)
+  c1ChandelierHall: '/images/residences/c1-block-chandelier-hall.webp',
+  c1WalnutSalon: '/images/residences/c1-block-walnut-salon.webp',
+  c1RenovatedSuite: '/images/residences/c1-block-renovated-suite.webp',
+
+  // Block C4G Renovated DDA Residence (Janakpuri Homes Official Shoot)
+  c4gGroundFoyer: '/images/dda-flats/c4g-block-ground-foyer.webp',
+  c4gLivingConsole: '/images/dda-flats/c4g-block-living-console.webp',
+
+  // Commercial Furnished Office Space in Janakpuri
+  janakpuriOfficeSuite: '/images/commercial/janakpuri-furnished-office-suite.webp',
 } as const;
 
+export const PORTRAIT_IMAGE_PATHS = new Set<string>([
+  PROPERTY_IMAGES.c3TimberBalcony,
+  PROPERTY_IMAGES.b1DrawingDining,
+  PROPERTY_IMAGES.b1Kitchen,
+  PROPERTY_IMAGES.b1MasterSuite,
+  PROPERTY_IMAGES.b1TerraceSuite,
+  PROPERTY_IMAGES.c1ChandelierHall,
+  PROPERTY_IMAGES.c1WalnutSalon,
+]);
+
 export const PROPERTIES: PropertyListing[] = [
-  {
-    slug: 'block-a-luxury-builder-floor-mandate',
-    title: 'Block A Boutique Builder Floor',
-    subtitle: 'Private elevator-serviced residential floorplate in Janakpuri Block A',
-    transaction: 'sale',
-    category: 'builder-floor',
-    categoryLabel: 'Builder Floor',
-    block: 'Block A',
-    locality: 'Janakpuri, New Delhi 110058',
-    configurationLabel: '3 BHK / 4 BHK Formats',
-    bedrooms: '3–4 Bedrooms',
-    bathrooms: '3–4 Bathrooms',
-    areaSpec: 'Plot sizes & built-up specs shared on briefing',
-    priceDisplay: 'Valuation & Pricing on Enquiry',
-    availabilityNote: 'Confirm current availability directly with our Janakpuri desk',
-    visualNotice: 'Illustrative architectural photography representing typical luxury builder-floor finishes.',
-    description:
-      'Independent boutique builder-floor living along Janakpuri’s tree-lined Block A avenues. Designed for families seeking single-floor privacy, dedicated stilt parking, elevator access, and generous balcony frontage overlooking neighborhood greens.',
-    highlights: [
-      'Freehold residential plot typology with clear title verification support',
-      'Stilt-level covered parking and private elevator lobby access',
-      'Wide road frontage near Janakpuri West Metro & District Centre',
-      'End-to-end Registry, DDA/MCD records & home-loan documentation assistance',
-    ],
-    nearbyLandmarks: [
-      { name: 'Janakpuri West Metro Station', context: 'Blue & Magenta Line Interchange' },
-      { name: 'District Centre Janakpuri', context: 'Business, Dining & Retail Hub' },
-      { name: 'Mata Chanan Devi Hospital', context: 'Multi-Specialty Medical Centre' },
-      { name: 'Dilli Haat Janakpuri', context: 'Cultural & Community Landmark' },
-    ],
-    images: [
-      PROPERTY_IMAGES.builderFloor,
-      PROPERTY_IMAGES.livingRoom,
-      PROPERTY_IMAGES.kitchenDining,
-      PROPERTY_IMAGES.masterSuite,
-    ],
-    featured: true,
-  },
   {
     slug: 'block-c-park-facing-builder-floor-lease',
     title: 'Block C Park-Facing Residence',
@@ -92,7 +81,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Park-facing elevation · Details on briefing',
     priceDisplay: 'Monthly Lease Terms on Enquiry',
     availabilityNote: 'Live lease options verified upon scheduled site visit',
-    visualNotice: 'Illustrative architectural photography; exact unit interiors are previewed during in-person site visits.',
+    visualNotice:
+      'Authentic Block C3 residence photography from Janakpuri Homes portfolio; exact unit floorplates previewed during visits.',
     description:
       'Quiet residential leasing mandate in Block C, positioned minutes from our Street 3a advisory office. Ideal for families and corporate tenants seeking airy cross-ventilation, proximity to established schools, and verified landlord documentation.',
     highlights: [
@@ -108,10 +98,10 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'Jail Road & Pankha Road Corridor', context: 'West Delhi Arterial Access' },
     ],
     images: [
-      PROPERTY_IMAGES.livingRoom,
-      PROPERTY_IMAGES.builderFloor,
-      PROPERTY_IMAGES.masterSuite,
-      PROPERTY_IMAGES.kitchenDining,
+      PROPERTY_IMAGES.c3MarbleLiving,
+      PROPERTY_IMAGES.c3OakBedroom,
+      PROPERTY_IMAGES.c3TimberBalcony,
+      PROPERTY_IMAGES.c3FacadeExterior,
     ],
     featured: true,
   },
@@ -130,7 +120,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Standard & expanded DDA pocket footprints',
     priceDisplay: 'Market Guidance on Enquiry',
     availabilityNote: 'Active DDA flat inventory curated daily by block',
-    visualNotice: 'Illustrative interior photography; actual flat condition and floor plan are verified on inspection.',
+    visualNotice:
+      'Representative Janakpuri Homes DDA renovation photography (Block C4G residence shown); unit specifics verified on site.',
     description:
       'Sought-after DDA residential flats in Janakpuri’s mature Block B pockets, prized for gated security, wide internal lawns, and seamless metro connectivity. We assist buyers through freehold conveyance deeds, chain-of-title checks, and bank valuation.',
     highlights: [
@@ -146,9 +137,8 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'Janakpuri Super Speciality Hospital', context: 'Healthcare Access' },
     ],
     images: [
-      PROPERTY_IMAGES.kitchenDining,
-      PROPERTY_IMAGES.livingRoom,
-      PROPERTY_IMAGES.masterSuite,
+      PROPERTY_IMAGES.c4gGroundFoyer,
+      PROPERTY_IMAGES.c4gLivingConsole,
     ],
     featured: true,
   },
@@ -167,7 +157,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Flexible office & retail footprints',
     priceDisplay: 'Commercial Lease Terms on Enquiry',
     availabilityNote: 'Current commercial bays & shop listings shared on request',
-    visualNotice: 'Illustrative commercial architectural render depicting modern retail and office glazing.',
+    visualNotice:
+      'Authentic 800 sq. ft. furnished Janakpuri commercial office suite photographed by Janakpuri Homes.',
     description:
       'High-visibility commercial suites and retail storefronts centered around Janakpuri District Centre and main market corridors. Tailored for clinics, wealth advisory practices, flagship retail, and corporate offices seeking West Delhi footfall and metro adjacency.',
     highlights: [
@@ -183,8 +174,46 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'District Centre Commercial Complex', context: 'Banking & Corporate Hub' },
     ],
     images: [
-      PROPERTY_IMAGES.commercialHub,
-      PROPERTY_IMAGES.livingRoom,
+      PROPERTY_IMAGES.janakpuriOfficeSuite,
+    ],
+    featured: true,
+  },
+  {
+    slug: 'block-a-luxury-builder-floor-mandate',
+    title: 'Block A Boutique Builder Floor',
+    subtitle: 'Private elevator-serviced residential floorplate in Janakpuri Block A',
+    transaction: 'sale',
+    category: 'builder-floor',
+    categoryLabel: 'Builder Floor',
+    block: 'Block A',
+    locality: 'Janakpuri, New Delhi 110058',
+    configurationLabel: '3 BHK / 4 BHK Formats',
+    bedrooms: '3–4 Bedrooms',
+    bathrooms: '3–4 Bathrooms',
+    areaSpec: 'Plot sizes & built-up specs shared on briefing',
+    priceDisplay: 'Valuation & Pricing on Enquiry',
+    availabilityNote: 'Confirm current availability directly with our Janakpuri desk',
+    visualNotice:
+      'Representative @janakpurihomes portfolio photography from Janakpuri Block B1 & C1 luxury builder floors.',
+    description:
+      'Independent boutique builder-floor living along Janakpuri’s tree-lined Block A avenues. Designed for families seeking single-floor privacy, dedicated stilt parking, elevator access, and generous balcony frontage overlooking neighborhood greens.',
+    highlights: [
+      'Freehold residential plot typology with clear title verification support',
+      'Stilt-level covered parking and private elevator lobby access',
+      'Wide road frontage near Janakpuri West Metro & District Centre',
+      'End-to-end Registry, DDA/MCD records & home-loan documentation assistance',
+    ],
+    nearbyLandmarks: [
+      { name: 'Janakpuri West Metro Station', context: 'Blue & Magenta Line Interchange' },
+      { name: 'District Centre Janakpuri', context: 'Business, Dining & Retail Hub' },
+      { name: 'Mata Chanan Devi Hospital', context: 'Multi-Specialty Medical Centre' },
+      { name: 'Dilli Haat Janakpuri', context: 'Cultural & Community Landmark' },
+    ],
+    images: [
+      PROPERTY_IMAGES.c1RenovatedSuite,
+      PROPERTY_IMAGES.b1DrawingDining,
+      PROPERTY_IMAGES.b1Kitchen,
+      PROPERTY_IMAGES.b1MasterSuite,
     ],
     featured: true,
   },
@@ -203,7 +232,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Independent freehold land parcel',
     priceDisplay: 'Confidential Consultation on Request',
     availabilityNote: 'Off-market & private plot mandates briefed in person',
-    visualNotice: 'Illustrative architectural concept visualization of a contemporary New Delhi residence.',
+    visualNotice:
+      'Authentic Block C3 & Block C1 residence photography from Janakpuri Homes & @janakpurihomes archives.',
     description:
       'Rare independent residential house and redevelopment plot advisory in prime Janakpuri pockets. Ideal for multi-generational family estates or long-term capital preservation, backed by Janakpuri Homes’ due diligence on FAR norms and clear title.',
     highlights: [
@@ -219,10 +249,10 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'C-Block Central Green Belt', context: 'Neighborhood Parkland' },
     ],
     images: [
-      PROPERTY_IMAGES.heroVilla,
-      PROPERTY_IMAGES.livingRoom,
-      PROPERTY_IMAGES.kitchenDining,
-      PROPERTY_IMAGES.masterSuite,
+      PROPERTY_IMAGES.c3FacadeExterior,
+      PROPERTY_IMAGES.c1ChandelierHall,
+      PROPERTY_IMAGES.c1WalnutSalon,
+      PROPERTY_IMAGES.c3TimberBalcony,
     ],
     featured: false,
   },
@@ -241,7 +271,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Corner & main-road commercial formats',
     priceDisplay: 'Investment Brief on Enquiry',
     availabilityNote: 'Commercial acquisition mandates reviewed privately',
-    visualNotice: 'Illustrative architectural photography of a boutique commercial facade.',
+    visualNotice:
+      'Representative commercial workspace photography from Janakpuri Homes portfolio; frontage assets briefed privately.',
     description:
       'Strategic commercial real estate acquisition opportunities across Janakpuri’s established retail markets and main road corridors. Our team evaluates tenant covenant strength, commercial zoning status, and documentation clarity prior to every recommendation.',
     highlights: [
@@ -257,8 +288,7 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'Vikaspuri & Tilak Nagar Border', context: 'West Delhi Trade Belt' },
     ],
     images: [
-      PROPERTY_IMAGES.commercialHub,
-      PROPERTY_IMAGES.builderFloor,
+      PROPERTY_IMAGES.janakpuriOfficeSuite,
     ],
     featured: false,
   },
@@ -277,7 +307,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Gated DDA pocket apartment',
     priceDisplay: 'Rental Quote on Enquiry',
     availabilityNote: 'Multiple verified DDA rental options confirmed via call',
-    visualNotice: 'Illustrative residential interior photography; actual flat units are toured during scheduled visits.',
+    visualNotice:
+      'Representative renovated Janakpuri DDA interiors (Block C4G reference); exact rental unit shown on visit.',
     description:
       'Well-maintained DDA residential apartments available for lease across Janakpuri Block B and C pockets. Known for calm gated courtyards, dependable water and power infrastructure, and quick access to metro corridors.',
     highlights: [
@@ -293,9 +324,8 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'Tihar & Pankha Road Junction', context: 'South-West Connectivity' },
     ],
     images: [
-      PROPERTY_IMAGES.masterSuite,
-      PROPERTY_IMAGES.livingRoom,
-      PROPERTY_IMAGES.kitchenDining,
+      PROPERTY_IMAGES.c4gLivingConsole,
+      PROPERTY_IMAGES.c4gGroundFoyer,
     ],
     featured: false,
   },
@@ -314,7 +344,8 @@ export const PROPERTIES: PropertyListing[] = [
     areaSpec: 'Newly built & ready residential formats',
     priceDisplay: 'Pricing Shared on Direct Consultation',
     availabilityNote: 'Speak with our Street 3a desk for live floor-by-floor availability',
-    visualNotice: 'Illustrative architectural photography representing contemporary interiors.',
+    visualNotice:
+      'Curated Janakpuri Homes Block C & Block B1 builder-floor interior photography from @janakpurihomes.',
     description:
       'Thoughtfully planned residential floor apartments in Janakpuri Block C5-B, combining quiet neighborhood living with immediate access to Pankha Road, Dilli Haat, and Janakpuri West Metro. Every recommended residence undergoes thorough document scrutiny.',
     highlights: [
@@ -330,10 +361,10 @@ export const PROPERTIES: PropertyListing[] = [
       { name: 'Janakpuri Super Speciality Hospital', context: 'Nearby Healthcare' },
     ],
     images: [
-      PROPERTY_IMAGES.livingRoom,
-      PROPERTY_IMAGES.kitchenDining,
-      PROPERTY_IMAGES.masterSuite,
-      PROPERTY_IMAGES.builderFloor,
+      PROPERTY_IMAGES.c3OakBedroom,
+      PROPERTY_IMAGES.c3MarbleLiving,
+      PROPERTY_IMAGES.b1TerraceSuite,
+      PROPERTY_IMAGES.c1WalnutSalon,
     ],
     featured: false,
   },

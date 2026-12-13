@@ -15,6 +15,10 @@ const ENQUIRY_TYPES = [
   'Documentation Support',
 ];
 
+function sanitizeField(value: string, maxLen: number): string {
+  return value.replace(/[\u0000-\u001F\u007F]+/g, ' ').trim().slice(0, maxLen);
+}
+
 export function ContactForm() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get('service');
@@ -42,18 +46,21 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
 
   const validate = () => {
     const next: { name?: string; phone?: string; email?: string; message?: string } = {};
+    const cleanName = sanitizeField(name, 100);
+    const cleanEmail = sanitizeField(email, 120);
+    const cleanMessage = sanitizeField(message, 1000);
 
-    if (name.trim().length < 2) {
+    if (cleanName.length < 2) {
       next.name = 'Please enter your full name.';
     }
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10 || digits.length > 15) {
-      next.phone = 'Please enter a valid 10-digit phone or WhatsApp number.';
+      next.phone = 'Please enter a valid phone or WhatsApp number (10–15 digits).';
     }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       next.email = 'Please enter a valid email address.';
     }
-    if (message.trim().length < 10) {
+    if (cleanMessage.length < 10) {
       next.message = 'Please share a brief note about your property requirement (at least 10 characters).';
     }
 
@@ -67,10 +74,15 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
     setSubmitted(true);
   };
 
+  const safeName = sanitizeField(name, 100);
+  const safePhone = sanitizeField(phone, 20);
+  const safeEmail = sanitizeField(email, 120);
+  const safeMessage = sanitizeField(message, 1000);
+
   const whatsappSummaryHref = buildWhatsAppUrl(
-    `Enquiry for Janakpuri Homes\nTopic: ${topic}\nPreferred Block: ${preferredBlock}\nName: ${name}\nPhone: ${phone}\nEmail: ${
-      email || 'Not provided'
-    }\nRequirement: ${message}`
+    `Enquiry for Janakpuri Homes\nTopic: ${topic}\nPreferred Block: ${preferredBlock}\nName: ${safeName}\nPhone: ${safePhone}\nEmail: ${
+      safeEmail || 'Not provided'
+    }\nRequirement: ${safeMessage}`
   );
 
   if (submitted) {
@@ -83,8 +95,8 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
               Enquiry Received
             </h2>
             <p className="text-sm text-[#111111]/75 leading-relaxed">
-              Thank you, {name}. Your {topic.toLowerCase()} enquiry for {preferredBlock} is ready.
-              Our Janakpuri advisory desk will reach out on <span className="tabular-nums font-medium">{phone}</span>.
+              Thank you, {safeName}. Your {topic.toLowerCase()} enquiry for {preferredBlock} is ready.
+              Our Janakpuri advisory desk will reach out on <span className="tabular-nums font-medium">{safePhone}</span>.
             </p>
           </div>
         </div>
@@ -92,7 +104,7 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
         <div className="bg-[#F5F2EC] p-5 text-xs text-[#111111]/80 space-y-1.5 border border-[#111111]/10">
           <p><span className="font-medium">Topic:</span> {topic}</p>
           <p><span className="font-medium">Preferred Area:</span> {preferredBlock}</p>
-          <p><span className="font-medium">Notes:</span> {message}</p>
+          <p><span className="font-medium">Notes:</span> {safeMessage}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
@@ -138,12 +150,20 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
           <input
             id="contact-name"
             type="text"
+            autoComplete="name"
+            maxLength={100}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'contact-name-error' : undefined}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
             className="w-full px-4 py-3 bg-[#F5F2EC] border border-[#111111]/15 text-sm text-[#111111] focus:outline-none focus:border-[#C6A77B]"
           />
-          {errors.name && <p className="text-xs text-red-700">{errors.name}</p>}
+          {errors.name && (
+            <p id="contact-name-error" role="alert" className="text-xs text-red-700">
+              {errors.name}
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">
@@ -153,12 +173,20 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
           <input
             id="contact-phone"
             type="tel"
+            autoComplete="tel"
+            maxLength={20}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98XXX XXXXX"
             className="w-full px-4 py-3 bg-[#F5F2EC] border border-[#111111]/15 text-sm text-[#111111] tabular-nums focus:outline-none focus:border-[#C6A77B]"
           />
-          {errors.phone && <p className="text-xs text-red-700">{errors.phone}</p>}
+          {errors.phone && (
+            <p id="contact-phone-error" role="alert" className="text-xs text-red-700">
+              {errors.phone}
+            </p>
+          )}
         </div>
       </div>
 
@@ -170,12 +198,20 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
           <input
             id="contact-email"
             type="email"
+            autoComplete="email"
+            maxLength={120}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'contact-email-error' : undefined}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
             className="w-full px-4 py-3 bg-[#F5F2EC] border border-[#111111]/15 text-sm text-[#111111] focus:outline-none focus:border-[#C6A77B]"
           />
-          {errors.email && <p className="text-xs text-red-700">{errors.email}</p>}
+          {errors.email && (
+            <p id="contact-email-error" role="alert" className="text-xs text-red-700">
+              {errors.email}
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">
@@ -225,12 +261,19 @@ function ContactFormInner({ defaultTopic }: { defaultTopic: string }) {
         <textarea
           id="contact-message"
           rows={4}
+          maxLength={1000}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us whether you are looking for a builder floor, DDA flat, independent house, or commercial space, along with your preferred timeline."
           className="w-full px-4 py-3 bg-[#F5F2EC] border border-[#111111]/15 text-sm text-[#111111] focus:outline-none focus:border-[#C6A77B]"
         />
-        {errors.message && <p className="text-xs text-red-700">{errors.message}</p>}
+        {errors.message && (
+          <p id="contact-message-error" role="alert" className="text-xs text-red-700">
+            {errors.message}
+          </p>
+        )}
       </div>
 
       <button

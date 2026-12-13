@@ -4,6 +4,10 @@ import { useState } from 'react';
 import { ArrowUpRight, Calendar, CheckCircle2, Phone } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
 
+function sanitizeField(value: string, maxLen: number): string {
+  return value.replace(/[\u0000-\u001F\u007F]+/g, ' ').trim().slice(0, maxLen);
+}
+
 export function PropertyEnquiryPanel({
   propertyTitle,
   block,
@@ -30,23 +34,29 @@ export function PropertyEnquiryPanel({
     e.preventDefault();
     setError('');
 
-    if (name.trim().length < 2) {
+    const cleanName = sanitizeField(name, 100);
+    if (cleanName.length < 2) {
       setError('Please enter your full name.');
       return;
     }
     const digits = phone.replace(/\D/g, '');
-    if (digits.length < 10) {
-      setError('Please enter a valid 10-digit phone or WhatsApp number.');
+    if (digits.length < 10 || digits.length > 15) {
+      setError('Please enter a valid phone or WhatsApp number (10–15 digits).');
       return;
     }
 
     setSubmitted(true);
   };
 
+  const safeName = sanitizeField(name, 100);
+  const safePhone = sanitizeField(phone, 20);
+  const safeDate = sanitizeField(preferredDate, 20);
+  const safeNotes = sanitizeField(notes, 600);
+
   const confirmViaWhatsAppHref = buildWhatsAppUrl(
-    `Site Visit Request — Janakpuri Homes\nProperty Reference: ${propertyTitle} (${block})\nName: ${name}\nPhone: ${phone}\nPreferred Date: ${
-      preferredDate || 'Flexible'
-    }\nNotes: ${notes || 'None'}`
+    `Site Visit Request — Janakpuri Homes\nProperty Reference: ${propertyTitle} (${block})\nName: ${safeName}\nPhone: ${safePhone}\nPreferred Date: ${
+      safeDate || 'Flexible'
+    }\nNotes: ${safeNotes || 'None'}`
   );
 
   return (
@@ -95,7 +105,7 @@ export function PropertyEnquiryPanel({
                   Site Visit Request Recorded
                 </h3>
                 <p className="text-xs text-[#111111]/75 leading-relaxed">
-                  Thank you, {name}. Our advisor will call {phone} to confirm your accompanied tour
+                  Thank you, {safeName}. Our advisor will call {safePhone} to confirm your accompanied tour
                   for {propertyTitle}.
                 </p>
               </div>
@@ -140,7 +150,10 @@ export function PropertyEnquiryPanel({
               <input
                 id="visit-name"
                 type="text"
+                autoComplete="name"
+                maxLength={100}
                 required
+                aria-invalid={Boolean(error)}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
@@ -155,7 +168,10 @@ export function PropertyEnquiryPanel({
               <input
                 id="visit-phone"
                 type="tel"
+                autoComplete="tel"
+                maxLength={20}
                 required
+                aria-invalid={Boolean(error)}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98XXX XXXXX"
@@ -183,6 +199,7 @@ export function PropertyEnquiryPanel({
               <textarea
                 id="visit-notes"
                 rows={2}
+                maxLength={600}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Preferred floor, budget range, or timeline"

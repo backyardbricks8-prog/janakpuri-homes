@@ -94,17 +94,17 @@ const SERVICES = [
 export default function ServicesPage() {
   return (
     <div className="bg-[#F5F2EC] text-[#111111] pt-32 pb-24">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-20">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-24">
         {/* Header Split */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6 space-y-6">
             <p className="text-xs tracking-[0.2em] uppercase text-[#A6885E]">
               Advisory & Consultancy Services
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#111111] text-balance">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] text-[#111111] text-balance">
               Comprehensive real estate representation in Janakpuri.
             </h1>
-            <p className="text-base text-[#111111]/75 leading-relaxed">
+            <p className="text-base text-[#111111]/75 leading-relaxed max-w-xl">
               Every stage of a property decision—from initial neighborhood discovery and site visits
               to legal documentation and closing—is handled directly by our Janakpuri consultancy
               team.
@@ -120,10 +120,10 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative min-h-[340px] overflow-hidden border border-[#111111]/10">
+          <div className="lg:col-span-6 relative aspect-[4/3] w-full overflow-hidden bg-[#E7E1D6]">
             <SafeImage
-              src={PROPERTY_IMAGES.livingRoom}
-              alt="Illustrative modern residential salon in New Delhi"
+              src={PROPERTY_IMAGES.c1RenovatedSuite}
+              alt="Daylight renovated builder-floor bedroom suite opening onto a private balcony in Block C1, Janakpuri"
               sizes="(max-width: 1024px) 100vw, 48vw"
               priority
               className="object-cover"
@@ -131,8 +131,8 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 7 Verified Consultancy Services */}
-        <section className="space-y-6">
+        {/* Museum-Grade Hairline Services Ledger */}
+        <section className="bg-[#FFFFFF] px-6 sm:px-10 lg:px-14 py-6 border-t border-b border-[#111111]/12 divide-y divide-[#111111]/12">
           {SERVICES.map((service) => {
             const waHref = buildWhatsAppUrl(
               `Hello Janakpuri Homes, I would like assistance with ${service.title} in Janakpuri.`
@@ -141,11 +141,11 @@ export default function ServicesPage() {
             return (
               <article
                 key={service.index}
-                className="bg-[#FFFFFF] border border-[#111111]/10 p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                className="py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
               >
                 <div className="lg:col-span-4 space-y-2">
                   <span className="block font-serif text-2xl text-[#A6885E] tabular-nums">
-                    {service.index}.
+                    {service.index}
                   </span>
                   <h2 className="font-serif text-2xl sm:text-3xl text-[#111111]">
                     {service.title}
@@ -171,7 +171,7 @@ export default function ServicesPage() {
                 <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end justify-start">
                   <Link
                     href={`/contact?service=${encodeURIComponent(service.title)}`}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-[0.08em] uppercase font-medium bg-[#111111] text-[#FFFFFF] hover:bg-[#C6A77B] hover:text-[#111111] transition-colors whitespace-nowrap"
+                    className="w-full sm:w-auto lg:w-52 inline-flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-[0.08em] uppercase font-medium bg-[#111111] text-[#FFFFFF] hover:bg-[#C6A77B] hover:text-[#111111] transition-colors whitespace-nowrap"
                   >
                     Request Service
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ export default function ServicesPage() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-[0.08em] uppercase font-medium border border-[#111111]/20 text-[#111111] hover:border-[#111111] transition-colors whitespace-nowrap"
+                    className="w-full sm:w-auto lg:w-52 inline-flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-[0.08em] uppercase font-medium border border-[#111111]/20 text-[#111111] hover:border-[#111111] transition-colors whitespace-nowrap"
                   >
                     WhatsApp Advisor
                     <ArrowUpRight className="w-3.5 h-3.5" />
